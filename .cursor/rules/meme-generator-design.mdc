@@ -1,0 +1,52 @@
+---
+description: Design conventions for the Meme Generator project
+alwaysApply: true
+---
+
+# Meme Generator Design Rules
+
+## Text Styling
+
+- **Outline**: Thick black stroke (`fontSize / 5`) for high visibility on any background
+- **Fill**: White text fill
+- **Font**: Bold weight, default Impact font
+- **Line height**: 1.2x font size
+
+## Text Box Behavior
+
+- Each text box is independently styled (font, size, width)
+- Word wrapping: Automatic based on `boxWidth` property
+- Soft returns: Users can add line breaks with Shift+Enter
+- Resizable: Drag left/right handles to adjust box width
+- Draggable: Click and drag to reposition
+
+## Text Box Data Model
+
+```javascript
+{
+  text: string,
+  x: number,           // center position
+  y: number,           // baseline position
+  fontSize: number,    // 12-120px range
+  fontFamily: string,  // from AVAILABLE_FONTS
+  boxWidth: number     // controls text wrapping
+}
+```
+
+## Available Fonts
+
+Impact, Arial Black, Comic Sans, Helvetica, Georgia, Times New Roman, Courier New, Verdana, Trebuchet MS, Palatino
+
+## UI Controls
+
+When editing text, provide controls for:
+1. Text content (textarea with multi-line support)
+2. Font family (dropdown selector)
+3. Font size (range slider)
+4. Box width (range slider)
+5. Position presets (Top/Center/Bottom)
+
+## Selection Indicator
+
+- Selected text box: Solid purple border (#6366f1), 3px width
+- Resize handles: 10x10px purple squares on left and right edges
